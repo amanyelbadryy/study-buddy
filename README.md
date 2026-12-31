@@ -17,8 +17,8 @@
 
 | البرنامج | تعمل إيه |
 |---|---|
-| **Gemini** | من الموقع: صفحة Skills ثم Create ثم Upload، وارفع الملف. بعدها ابعت الدرس واطلب الصفحة في Canvas |
-| **ChatGPT** | ارفق الملف في المحادثة مع الدرس. لو قسم Skills ظاهر في حسابك، ارفعه منه |
+| **Gemini** | من الموقع: صفحة Skills ثم Create ثم Upload، وارفع الملف. بعدها افتح محادثة جديدة، واختار Canvas من الأدوات، وابعت الدرس |
+| **ChatGPT** | ارفق الملف في المحادثة مع الدرس، واطلب الصفحة في Canvas. لو قسم Skills ظاهر في حسابك، ارفعه منه |
 | **Antigravity** | حط الملف جوه مشروعك في `.agents/skills/study-buddy/SKILL.md`، وهو هيحفظ الصفحة ويفتحها |
 | **Claude** | نزّل [`study-buddy.skill`](study-buddy.skill) بداله، وارفعه من Customize ثم Skills. شغّل Code execution من الإعدادات الأول |
 | **أي شات تاني** | ارفق الملف، أو انسخ التعليمات من [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/) والصقها |
@@ -27,7 +27,7 @@
 
 > اتبع التعليمات اللي في ملف SKILL.md، وذاكرلي الدرس ده
 
-**طلعلك كود بدل الصفحة، أو الصفحة شكلها بسيط؟** انسخ الكود كله، والصقه في [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/)، ودوس «اعمل الصفحة».
+**طلعلك كود بدل الصفحة؟** دوس Preview لو ظاهر. لو مش ظاهر، انسخ الكود كله، والصقه في [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/)، ودوس «اعمل الصفحة».
 
 أماكن الزراير وحدود الاستخدام المجاني بتختلف حسب البرنامج وحسابك.
 
@@ -54,7 +54,7 @@
 
 A skill for teachers and students that turns any lesson, PDF, photo of notes or topic into one interactive study page: summary, spaced-repetition flashcards, self-correcting quiz, and a dated study plan. Labels are built in for Arabic, English and French, with right-to-left support.
 
-Made to work on free plans. The chat app writes only the content; the design, buttons and marking load from this repository.
+Made to work on free plans. `SKILL.md` holds the whole page, so the result works in a canvas preview with no internet access.
 
 - **Gemini, ChatGPT, Antigravity and other apps: [SKILL.md](SKILL.md).** Upload it in the Skills section, attach it to a chat, or put it in `.agents/skills/study-buddy/`.
 - **Claude: [`study-buddy.skill`](study-buddy.skill)**, uploaded in Customize > Skills with code execution on. For Claude Code, copy the `study-buddy` folder to `~/.claude/skills/`.
@@ -64,7 +64,7 @@ Made to work on free plans. The chat app writes only the content; the design, bu
 |---|---|
 | `SKILL.md` | The light version, for any app |
 | `study-buddy.skill`, `study-buddy/` | The full version for Claude and its source |
-| `page.js`, `index.html` | What builds the page, and the page for pasting code |
+| `index.html`, `page.js` | The page for pasting code, and the same builder as a script |
 | `web/`, `tools/make_single_file.py` | Sources of the files above, and the script that rebuilds them |
 | `examples/` | A sample lesson |
 
