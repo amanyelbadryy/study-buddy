@@ -6,7 +6,7 @@ Turn the lesson the student gives you (text, PDF, photo or just a topic) into on
 
 ## Where to put the page
 
-- **Gemini, ChatGPT or any app with a canvas:** create the page as an HTML file in the canvas, so that its preview opens and the student uses it right there.
+- **Claude, Gemini, ChatGPT or any app with artifacts or a canvas:** create the page there as one HTML file (in Claude, an HTML artifact), so that its preview opens and the student uses it right there.
 - **You can save files** (Antigravity and other coding agents): save it as `study.html` and open it in the browser.
 - **No canvas and no files:** write it in the chat as one `html` code block, and say that pasting it at https://amanyelbadryy.github.io/study-buddy/ opens it. Mention this address only in this case.
 
@@ -78,7 +78,7 @@ button{font:inherit;color:inherit;background:var(--s);border:2px solid var(--l);
 table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border:1px solid var(--l);padding:8px;text-align:start}input[type=text]{font:inherit;width:100%;padding:10px;margin-top:10px}.card{width:100%;min-height:190px;font-size:21px;margin-top:10px}
 </style>
 <script>
-const L = { ar: ["الملخص", "الكروت", "الامتحان", "الجدول", "مثال", "خطأ شائع", "اعرف الإجابة", "عرفتها", "لسه", "خلصت الكروت", "من الأول", "صح", "خطأ", "تأكد", "التالي", "نتيجتك", "الإجابة", "راجع"], en: ["Summary", "Cards", "Quiz", "Plan", "Example", "Common mistake", "Show answer", "I knew it", "Not yet", "Cards done", "Start again", "True", "False", "Check", "Next", "Your score", "Answer", "Review"], fr: ["Résumé", "Cartes", "Quiz", "Planning", "Exemple", "Erreur fréquente", "Voir la réponse", "Je savais", "Pas encore", "Cartes terminées", "Recommencer", "Vrai", "Faux", "Vérifier", "Suivant", "Votre score", "Réponse", "À revoir"] };
+const L = { ar: ["الملخص", "الكروت", "الامتحان", "الجدول", "مثال", "خطأ شائع", "اعرف الإجابة", "عرفتها", "لسه", "خلصت الكروت", "من الأول", "صح", "خطأ", "تأكد", "التالي", "نتيجتك", "الإجابة", "راجع", "نسخ نتيجتي", "اتنسخت"], en: ["Summary", "Cards", "Quiz", "Plan", "Example", "Common mistake", "Show answer", "I knew it", "Not yet", "Cards done", "Start again", "True", "False", "Check", "Next", "Your score", "Answer", "Review", "Copy my result", "Copied"], fr: ["Résumé", "Cartes", "Quiz", "Planning", "Exemple", "Erreur fréquente", "Voir la réponse", "Je savais", "Pas encore", "Cartes terminées", "Recommencer", "Vrai", "Faux", "Vérifier", "Suivant", "Votre score", "Réponse", "À revoir", "Copier mon résultat", "Copié"] };
 const app = document.getElementById("app");
 let raw = document.getElementById("lesson").textContent, D;
 try { D = JSON.parse(raw); } catch { try { D = JSON.parse(raw.replace(/[\r\n\t]+/g, " ").replace(/,\s*([}\]])/g, "$1")); } catch (e) { app.textContent = "JSON: " + e.message; throw e; } }
@@ -86,7 +86,7 @@ const U = L[D.lang] || L.en, T = s => String(s ?? "").replace(/&/g, "&amp;").rep
 const each = (a, f) => (a || []).map(f).join(""), mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const key = s => String(s).trim().toLowerCase().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[\u064b-\u0652]/g, "").replace(/[أإآ]/g, "ا").replace(/٫/g, ".");
 const topic = q => (D.sections || []).find(s => s.id === q.topic)?.title || "";
-let cards = [...(D.cards || [])], quiz = [...(D.quiz || [])], n = 0, good = 0, weak = new Set();
+let cards = [...(D.cards || [])], quiz = [...(D.quiz || [])], n = 0, good = 0, weak = new Set(), missed = [];
 const names = ["sections", "cards", "quiz", "plan"], on = names.map(k => k === "plan" ? D.plan?.days?.length : D[k]?.length);
 app.innerHTML = `<header><h1>${T(D.title)}</h1><p>${T(D.big_idea)}</p><small>${T([D.subject, D.source].filter(Boolean).join(" · "))}</small></header><nav>${names.map((k, i) => on[i] ? `<button data-i="${i}">${U[i]}</button>` : "").join("")}</nav><div id="v"></div>`;
 const V = document.getElementById("v"), tabs = app.querySelectorAll("nav button"), act = (id, f) => V.querySelector(id)?.addEventListener("click", f);
@@ -99,18 +99,20 @@ const views = [() => V.innerHTML = each(D.sections, (s, i) => `<section><h2>${i 
   },
   function ask() {
     const q = quiz[n];
-    if (!q) { V.innerHTML = `<section><h2>${U[15]}: <bdi dir="ltr">${good} / ${quiz.length}</bdi></h2>${weak.size ? `<p><b>${U[17]}:</b></p><ul>${each([...weak], w => `<li>${T(w)}</li>`)}</ul>` : ""}<button class="m" id="a">${U[10]}</button></section>`; return act("#a", () => { quiz = mix(D.quiz); n = good = 0; weak.clear(); ask(); }); }
+    if (!q) { V.innerHTML = `<section><h2>${U[15]}: <bdi dir="ltr">${good} / ${quiz.length}</bdi></h2>${weak.size ? `<p><b>${U[17]}:</b></p><ul>${each([...weak], w => `<li>${T(w)}</li>`)}</ul>` : ""}<button class="m" id="c">${U[18]}</button><button class="m" id="a">${U[10]}</button></section>`;
+      act("#c", async () => { const text = `${D.title}: ${good}/${quiz.length}\n${missed.join("\n")}`; try { await navigator.clipboard.writeText(text); V.querySelector("#c").textContent = U[19]; } catch { V.querySelector("section").insertAdjacentHTML("beforeend", `<textarea readonly style="width:100%;height:140px;margin-top:12px;font:inherit">${T(text)}</textarea>`); V.querySelector("textarea").select(); } });
+      return act("#a", () => { quiz = mix(D.quiz); n = good = 0; weak.clear(); missed = []; ask(); }); }
     const opts = q.type === "tf" ? [[true, U[11]], [false, U[12]]] : q.type === "mcq" ? mix(q.options.map(o => [o, o])) : null;
     const right = o => typeof q.answer === "number" && q.type === "mcq" ? o === q.options[q.answer] : key(o) === key(q.answer);
     V.innerHTML = `<section><small>${n + 1} / ${quiz.length}</small><h2>${T(q.q)}</h2>${opts ? opts.map((o, i) => `<button class="o" data-o="${i}">${T(o[1])}</button>`).join("") : `<input type="text" id="t"><button class="m" id="a">${U[13]}</button>`}<div id="w"></div></section>`;
-    const done = (ok, self) => {
+    const done = (ok, self, said) => {
       V.querySelectorAll(".o").forEach(b => { b.disabled = true; if (right(opts[b.dataset.o][0])) b.classList.add("ok"); }); V.querySelector("#a")?.remove();
-      const next = ok => { ok ? good++ : weak.add(topic(q) || q.q); n++; ask(); };
+      const next = ok => { ok ? good++ : (weak.add(topic(q) || q.q), missed.push(`- ${q.q} (${said})`)); n++; ask(); };
       V.querySelector("#w").innerHTML = `<div class="x">${opts ? "" : `<b>${U[16]}: ${T(q.answer)} ${T(q.unit)}</b><br>`}${T(q.why)}</div>` + (self ? `<button class="m" id="y">${U[7]}</button><button class="m" id="z">${U[8]}</button>` : `<b class="${ok ? "ok" : "no"}">${ok ? "✓" : "✗"}</b> <button class="m" id="y">${U[14]}</button>`);
       act("#y", () => next(self || ok)); act("#z", () => next(false));
     };
-    V.querySelectorAll(".o").forEach(b => b.onclick = () => { const ok = right(opts[b.dataset.o][0]); if (!ok) b.classList.add("no"); done(ok); });
-    act("#a", () => { const v = V.querySelector("#t").value; if (!v.trim()) return; q.type === "num" ? done(Math.abs(parseFloat(key(v)) - q.answer) <= (q.tolerance || 0) + 1e-9) : done(true, key(v) !== key(q.answer)); });
+    V.querySelectorAll(".o").forEach(b => b.onclick = () => { const ok = right(opts[b.dataset.o][0]); if (!ok) b.classList.add("no"); done(ok, false, opts[b.dataset.o][1]); });
+    act("#a", () => { const v = V.querySelector("#t").value; if (!v.trim()) return; q.type === "num" ? done(Math.abs(parseFloat(key(v)) - q.answer) <= (q.tolerance || 0) + 1e-9, false, v) : done(true, key(v) !== key(q.answer), v); });
   },
   () => V.innerHTML = each(D.plan.days, d => `<section><h2>${T(d.date)}</h2>${each(d.tasks, t => `<p><label><input type="checkbox"> ${T(t.text)} (${T(t.minutes)})</label></p>`)}</section>`)];
 const open = i => { tabs.forEach(b => b.classList.toggle("on", b.dataset.i == i)); views[i](); };

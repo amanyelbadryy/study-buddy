@@ -11,23 +11,29 @@
 
 تنفع من ابتدائي لحد الجامعة، والصفحة بتطلع بلغة المادة.
 
-## استخدمه فين؟
+## نزّلها
 
-معمولة عشان تشتغل على الحسابات المجانية. **ملف واحد لكل البرامج: [SKILL.md](SKILL.md)** (افتحه ودوس على سهم التنزيل، وسيب اسمه زي ما هو).
+1. افتح ملف **[SKILL.md](SKILL.md)**.
+2. دوس على سهم التنزيل اللي فوق الملف.
 
-| البرنامج | تعمل إيه |
-|---|---|
-| **Gemini** | محادثة جديدة، اختار Canvas من الأدوات، ارفق الملف، وابعت الدرس. ما ترفعوش في قسم Skills، لأنه [لسه مش بيشتغل مع Canvas](https://support.google.com/gemini/answer/18560919?hl=en) |
-| **ChatGPT** | محادثة جديدة، اختار Canvas من الأدوات، ارفق الملف، وابعت الدرس |
-| **Antigravity** | حط الملف جوه مشروعك في `.agents/skills/study-buddy/SKILL.md`، وهو هيحفظ الصفحة ويفتحها |
-| **Claude** | نزّل [`study-buddy.skill`](study-buddy.skill) بداله، وارفعه من Customize ثم Skills. شغّل Code execution من الإعدادات الأول |
-| **أي شات تاني** | ارفق الملف، أو انسخ التعليمات من [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/) والصقها |
+ملف واحد بيشتغل في كل البرامج، ومعمول عشان الحسابات المجانية.
 
-لو أرفقت الملف في المحادثة، اكتب معاه:
+## استخدمها
 
-> اتبع التعليمات اللي في ملف SKILL.md، وذاكرلي الدرس ده
+1. افتح محادثة جديدة في **Claude** أو **ChatGPT** أو **Gemini**.
+2. في ChatGPT وGemini: دوس على **+** أو الأدوات، واختار **Canvas**. في Claude مش محتاج الخطوة دي.
+3. ارفق ملف SKILL.md، ومعاه صورة الدرس أو ملفه.
+4. اكتب:
 
-**طلعلك كود بدل الصفحة؟** دوس Preview لو ظاهر. لو مش ظاهر، انسخ الكود كله، والصقه في [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/)، ودوس «اعمل الصفحة».
+> اتبع الملف، وذاكرلي الدرس ده
+
+الصفحة هتظهرلك جوه المحادثة. لو ظهر كود، دوس **Preview** أو **معاينة**.
+
+## لو حاجة ما اشتغلتش
+
+- **مفيش معاينة:** انسخ الكود كله، والصقه في [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/)، ودوس «اعمل الصفحة».
+- **خلصت حد رفع الملفات المجاني:** دوس «انسخ التعليمات» في [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/)، والصقها في المحادثة بدل الملف.
+- **Gemini:** ارفق الملف في المحادثة، وما ترفعوش في قسم Skills، لأنه [لسه مش بيشتغل مع Canvas](https://support.google.com/gemini/answer/18560919?hl=en).
 
 أماكن الزراير وحدود الاستخدام المجاني بتختلف حسب البرنامج وحسابك.
 
@@ -43,8 +49,13 @@
 
 1. ابعت الدرس واكتب «اعمللي صفحة للدرس ده لطلابي».
 2. راجع الأسئلة والإجابات بنفسك.
-3. الصق الكود في [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/)، ودوس «انسخ اللينك للطلبة» وابعته لطلابك. لو اللينك اتقطع، دوس «نزّل الصفحة ملف» وابعت الملف.
-4. في Claude: ممكن تدوس Share، وتختار أي حد معاه اللينك، وتنسخ اللينك.
+3. دوس Share، واختار أي حد معاه اللينك، وانسخ اللينك وابعته لطلابك. في Claude المجاني ممكن تلاقي الزرار اسمه Publish.
+4. مفيش Share؟ الصق الكود في [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/)، وهي تعمللك لينك أو ملف تبعته.
+
+## لو بتستخدم برامج متقدمة
+
+- **Antigravity:** حط الملف جوه مشروعك في `.agents/skills/study-buddy/SKILL.md`.
+- **Claude Skills:** نزّل [`study-buddy.skill`](study-buddy.skill) وارفعه من Customize ثم Skills، وشغّل Code execution من الإعدادات. دي النسخة الكاملة، وفيها رسومات وبتحفظ تقدّم الطالب.
 
 </div>
 
@@ -56,8 +67,9 @@ A skill for teachers and students that turns any lesson, PDF, photo of notes or 
 
 Made to work on free plans. `SKILL.md` holds the whole page, so the result works in a canvas preview with no internet access.
 
-- **Gemini, ChatGPT, Antigravity and other apps: [SKILL.md](SKILL.md).** In Gemini and ChatGPT, start a chat with Canvas selected and attach it with the lesson (Gemini skills do not work with Canvas yet). In Antigravity, put it in `.agents/skills/study-buddy/`.
-- **Claude: [`study-buddy.skill`](study-buddy.skill)**, uploaded in Customize > Skills with code execution on. For Claude Code, copy the `study-buddy` folder to `~/.claude/skills/`.
+- **Claude, ChatGPT, Gemini:** download [SKILL.md](SKILL.md), start a new chat (in ChatGPT and Gemini, select Canvas first), attach the file with the lesson and write "Follow the file and help me study this". Gemini's own Skills section does not work with Canvas yet, so attach the file instead.
+- **Antigravity:** put it in `.agents/skills/study-buddy/`.
+- **Full version for Claude Skills:** [`study-buddy.skill`](study-buddy.skill), uploaded in Customize > Skills with code execution on. For Claude Code, copy the `study-buddy` folder to `~/.claude/skills/`.
 - **If you get code instead of a page**, paste it at [amanyelbadryy.github.io/study-buddy](https://amanyelbadryy.github.io/study-buddy/). It also makes a link or a file to share.
 
 | Path | What it is |
