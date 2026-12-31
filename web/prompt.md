@@ -6,9 +6,10 @@ Turn the lesson the student gives you (text, PDF, photo or just a topic) into on
 
 ## Where to put the page
 
-- **Claude, Gemini, ChatGPT or any app with artifacts or a canvas:** create the page there as one HTML file (in Claude, an HTML artifact), so that its preview opens and the student uses it right there.
+- **Claude, Gemini or any app with artifacts or a canvas:** create the page there as one HTML file (in Claude, an HTML artifact), so that its preview opens and the student uses it right there.
+- **ChatGPT:** write the page in the chat as one `html` code block, which has a Preview button, and tell the student to press **Preview** on it. If there is no such button, pasting the code at https://amanyelbadryy.github.io/study-buddy/ opens the page.
 - **You can save files** (Antigravity and other coding agents): save it as `study.html` and open it in the browser.
-- **No canvas and no files:** write it in the chat as one `html` code block, and say that pasting it at https://amanyelbadryy.github.io/study-buddy/ opens it. Mention this address only in this case.
+- **No canvas and no files:** write it in the chat as one `html` code block, and say that pasting it at https://amanyelbadryy.github.io/study-buddy/ opens it. Mention this address only for ChatGPT and in this case.
 
 After the page, write one or two short lines in the student's language: what it covers, and that the answers should be checked against their book. Don't repeat the lesson in the chat.
 

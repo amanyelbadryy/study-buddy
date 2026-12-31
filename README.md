@@ -21,13 +21,13 @@
 ## استخدمها
 
 1. افتح محادثة جديدة في **Claude** أو **ChatGPT** أو **Gemini**.
-2. في ChatGPT وGemini: دوس على **+** أو الأدوات، واختار **Canvas**. في Claude مش محتاج الخطوة دي.
+2. في Gemini بس: دوس على **+** أو الأدوات، واختار **Canvas**.
 3. ارفق ملف SKILL.md، ومعاه صورة الدرس أو ملفه.
 4. اكتب:
 
 > اتبع الملف، وذاكرلي الدرس ده
 
-الصفحة هتظهرلك جوه المحادثة. لو ظهر كود، دوس **Preview** أو **معاينة**.
+الصفحة هتظهرلك جوه المحادثة. في ChatGPT هيظهر كود، دوس عليه **Preview** أو **معاينة**.
 
 ## لو حاجة ما اشتغلتش
 
@@ -67,7 +67,7 @@ A skill for teachers and students that turns any lesson, PDF, photo of notes or 
 
 Made to work on free plans. `SKILL.md` holds the whole page, so the result works in a canvas preview with no internet access.
 
-- **Claude, ChatGPT, Gemini:** download [SKILL.md](SKILL.md), start a new chat (in ChatGPT and Gemini, select Canvas first), attach the file with the lesson and write "Follow the file and help me study this". Gemini's own Skills section does not work with Canvas yet, so attach the file instead.
+- **Claude, ChatGPT, Gemini:** download [SKILL.md](SKILL.md), start a new chat (in Gemini, select Canvas first), attach the file with the lesson and write "Follow the file and help me study this". In ChatGPT, press Preview on the code block. Gemini's own Skills section does not work with Canvas yet, so attach the file instead.
 - **Antigravity:** put it in `.agents/skills/study-buddy/`.
 - **Full version for Claude Skills:** [`study-buddy.skill`](study-buddy.skill), uploaded in Customize > Skills with code execution on. For Claude Code, copy the `study-buddy` folder to `~/.claude/skills/`.
 - **If you get code instead of a page**, paste it at [amanyelbadryy.github.io/study-buddy](https://amanyelbadryy.github.io/study-buddy/). It also makes a link or a file to share.
