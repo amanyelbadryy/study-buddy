@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>study-buddy: حوّل درسك لصفحة تفاعلية</title>
+<meta name="description" content="ملخص وكروت وامتحان وجدول مذاكرة من أي درس، بأي برنامج ذكاء اصطناعي مجاني">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff0f0,#0f1a1d);--sheet:light-dark(#fff,#1a262a);--ink:light-dark(#1a2226,#eef3f2);--soft:light-dark(#4f5d63,#aebbbd);--line:light-dark(#b9c7ca,#3b4b50);--pen:light-dark(#0b6a77,#6fd0dc);--onpen:light-dark(#fff,#0c1a1d);--bad:light-dark(#c42a20,#ff9a90);--head:"Baloo Bhaijaan 2","Readex Pro",system-ui,Tahoma,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 "Readex Pro",system-ui,Tahoma,sans-serif}
+.in{max-width:680px;margin:auto;padding-inline:16px}
+header{background:#0b6a77;color:#fff;padding-block:32px 28px;border-bottom:14px solid #ffd83d}
+h1,h2{font-family:var(--head);font-weight:800;line-height:1.25;margin:0;text-wrap:balance}h1{font-size:clamp(32px,8vw,48px)}h2{font-size:24px}
+p{margin:8px 0 0}header p{max-width:34em}
+main{padding-block:24px 48px}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+ol>li{counter-increment:n;padding-block:20px;border-bottom:1px dashed var(--line)}
+ol>li>h2::before{content:counter(n) ". ";color:var(--pen)}
+textarea{width:100%;height:170px;margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:6px;background:var(--sheet);color:var(--ink);font:400 15px/1.6 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:start}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button,a.btn{font:500 17px/1.4 "Readex Pro",system-ui,Tahoma,sans-serif;min-height:48px;padding:10px 20px;border-radius:6px;border:2px solid var(--pen);background:none;color:var(--pen);cursor:pointer;text-decoration:none}
+.main{background:var(--pen)!important;color:var(--onpen)!important}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+#msg{color:var(--bad);font-weight:500}#ready{margin-top:20px;padding:18px;background:var(--sheet);border:2px solid var(--pen);border-radius:8px}
+.soft{color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>حوّل درسك لصفحة تفاعلية</h1><p>ملخص وكروت وامتحان بيتصحّح لوحده، بأي برنامج ذكاء اصطناعي، حتى لو حسابك مجاني.</p></div></header>
+<main class="in">
+<ol>
+<li><h2>انسخ التعليمات</h2><p>الصقها في ChatGPT أو Gemini أو أي شات تاني. لو عندك الـ Skill متركّبة، عدّي الخطوة دي.</p><div class="row"><button class="main" id="copy">انسخ التعليمات</button></div></li>
+<li><h2>ابعت الدرس</h2><p>في نفس المحادثة، ابعت صورة الدرس أو الكلام بتاعه أو اسمه. لو الصفحة ظهرتلك هناك، خلاص كده. لو طلعلك كود بس، انسخه كله.</p></li>
+<li><h2><label for="code">الصق الكود هنا</label></h2><textarea id="code" spellcheck="false"></textarea><div class="row"><button class="main" id="make">اعمل الصفحة</button></div><p id="msg" role="alert"></p>
+<div id="ready" hidden><h2 id="name"></h2><p id="note"></p><div class="row"><a class="btn main" id="open">افتح الصفحة</a><button id="link">انسخ اللينك للطلبة</button><button id="file">نزّل الصفحة ملف</button></div><p class="soft" id="size"></p></div></li>
+</ol>
+<p class="soft">الدرس مش بيترفع على أي سيرفر. اللينك نفسه شايل محتوى الدرس، وعشان كده طويل، وأي حد معاه اللينك يقدر يفتحه. راجع الإجابات قبل ما تبعته.</p>
+</main>
+<script>
+/*BUNDLE*/
+const PROMPT = /*PROMPT*/;
+const $ = i => document.getElementById(i);
+async function copy(text, button) {
+  const old = button.dataset.t ??= button.textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  button.textContent = 'اتنسخ'; setTimeout(() => button.textContent = old, 2000);
+}
+let made = null;
+$('copy').onclick = e => copy(PROMPT, e.target);
+$('make').onclick = async () => {
+  $('msg').textContent = ''; $('ready').hidden = true;
+  try {
+    const { data, drop } = tidy(readJSON($('code').value), UI);
+    made = { data, url: location.href.split('#')[0] + '#d=' + await pack(data) };
+    const n = [];
+    if (drop.quiz) n.push('شيلنا أسئلة كانت ناقصة أو إجابتها مش واضحة: ' + drop.quiz + '.');
+    if (drop.cards) n.push('شيلنا كروت ناقصة: ' + drop.cards + '.');
+    if (drop.plan) n.push('الجدول ما اتعملش: راجع معاد الامتحان والوقت المتاح كل يوم.');
+    $('name').textContent = 'الصفحة جاهزة: ' + data.title.replace(/\*\*|==|\$\$/g, '');
+    $('note').textContent = n.join(' ');
+    $('open').href = made.url; $('ready').hidden = false;
+    $('size').textContent = made.url.length > 4000 ? 'اللينك طويل (' + made.url.length + ' حرف). لو اتقطع في برنامج الشات، ابعت الملف بداله.' : '';
+    $('ready').scrollIntoView({ block: 'nearest' });
+  } catch (x) { $('msg').textContent = MESSAGES[x.message] || MESSAGES.broken; }
+};
+$('link').onclick = e => copy(made.url, e.target);
+$('file').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([page(made.data, UI, TEMPLATE)], { type: 'text/html' }));
+  a.download = (made.data.title.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'study') + '.html'; a.click();
+};
+async function fromLink() {
+  if (!location.hash.startsWith('#d=')) return;
+  try {
+    const html = page(tidy(await unpack(location.hash.slice(3)), UI).data, UI, TEMPLATE, true);
+    document.open(); document.write(html); document.close();
+  } catch { $('msg').textContent = 'اللينك ناقص أو اتقطع. اطلب من اللي بعتهولك يبعته تاني أو يبعت الملف.'; $('msg').scrollIntoView(); }
+}
+addEventListener('hashchange', () => { if (location.hash.startsWith('#d=')) location.reload(); });
+fromLink();
+</script>
+</body>
+</html>

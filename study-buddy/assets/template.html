@@ -133,10 +133,12 @@ $('title').innerHTML=md(D.title);$('idea').innerHTML=md(D.big_idea);$('info').te
 const views=[['summary',secs.length],['cards',cards.length],['quiz',quiz.length],['plan',plan]].filter(v=>v[1]).map(v=>v[0]);
 $('tabs').innerHTML=views.map(v=>`<a class="${{summary:"c4",cards:"c1",quiz:"c0",plan:"c2"}[v]}" href="#${v}" id="t-${v}">${esc(U[v])}</a>`).join('');
 if(secs.length){$('deck').innerHTML=`<div class="toc"><h2>${esc(U.contents)}</h2><ol>${secs.map((s,i)=>`<li class="c${i%5}"><button data-i="${i}"><span class="num">${i+1}</span><span>${md(s.title)}</span></button></li>`).join('')}</ol></div>`;
-  $('deck').onclick=e=>{const b=e.target.closest('button');if(!b)return;history.replaceState(null,'','#summary');route();$('sec-'+b.dataset.i).scrollIntoView()}}
+  $('deck').onclick=e=>{const b=e.target.closest('button');if(!b)return;go('summary');$('sec-'+b.dataset.i).scrollIntoView()}}
 else if(cards.length)$('deck').innerHTML=`<button class="deck" id="deckgo"><b${dir(cards[0].front)}>${md(cards[0].front)}</b><span class="go">${esc(f('start_cards',{n:cards.length}))}</span></button>`;
-if($('deckgo'))$('deckgo').onclick=()=>{location.hash='cards';route()};
-function route(){const h=location.hash.slice(1),v=views.includes(h)?h:views[0];
+if($('deckgo'))$('deckgo').onclick=()=>go('cards');
+let tab='';const go=v=>{tab=v;if(!D.keep_address)history.replaceState(null,'','#'+v);route()};
+$('tabs').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.id.slice(2))}};
+function route(){const h=D.keep_address?tab:location.hash.slice(1),v=views.includes(h)?h:views[0];
   for(const x of views){$('v-'+x).hidden=x!==v;x===v?($('t-'+x).setAttribute('aria-current','page'),document.querySelector('nav').className='band '+$('t-'+x).className):$('t-'+x).removeAttribute('aria-current')}
   if(views.includes(h))scrollTo(0,document.querySelector('header').offsetHeight)}
 addEventListener('hashchange',route);

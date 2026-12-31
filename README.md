@@ -11,26 +11,25 @@
 
 تنفع من ابتدائي لحد الجامعة، والصفحة بتطلع بلغة المادة.
 
-## نزّل الملف
-
-**ملف واحد لكل البرامج: [SKILL.md](SKILL.md)**
-
-افتح الملف ودوس على سهم التنزيل اللي فوقه على اليمين. سيب اسمه زي ما هو.
-
 ## استخدمه فين؟
+
+معمولة عشان تشتغل على الحسابات المجانية. **ملف واحد لكل البرامج: [SKILL.md](SKILL.md)** (افتحه ودوس على سهم التنزيل، وسيب اسمه زي ما هو).
 
 | البرنامج | تعمل إيه |
 |---|---|
-| **Claude** | من الموقع: Customize ثم Skills ثم ‎+‎ ثم Create skill ثم Upload a skill، وارفع الملف |
-| **Gemini** | من الموقع: صفحة Skills ثم Create ثم Upload، وارفع الملف |
-| **ChatGPT** | لو قسم Skills ظاهر في حسابك، ارفع الملف منه. لو مش ظاهر، ارفق الملف في المحادثة |
-| **أي شات تاني بيقبل ملفات** | ارفق الملف في المحادثة مع الدرس |
+| **Gemini** | من الموقع: صفحة Skills ثم Create ثم Upload، وارفع الملف. بعدها ابعت الدرس واطلب الصفحة في Canvas |
+| **ChatGPT** | ارفق الملف في المحادثة مع الدرس. لو قسم Skills ظاهر في حسابك، ارفعه منه |
+| **Antigravity** | حط الملف جوه مشروعك في `.agents/skills/study-buddy/SKILL.md`، وهو هيحفظ الصفحة ويفتحها |
+| **Claude** | نزّل [`study-buddy.skill`](study-buddy.skill) بداله، وارفعه من Customize ثم Skills. شغّل Code execution من الإعدادات الأول |
+| **أي شات تاني** | ارفق الملف، أو انسخ التعليمات من [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/) والصقها |
 
-لو هترفق الملف في المحادثة، اكتب معاه:
+لو أرفقت الملف في المحادثة، اكتب معاه:
 
 > اتبع التعليمات اللي في ملف SKILL.md، وذاكرلي الدرس ده
 
-أماكن الزراير ممكن تختلف حسب نسختك وحسابك. ولو البرنامج مش بيقدر يعمل صفحات، هيذاكر معاك جوه المحادثة نفسها.
+**طلعلك كود بدل الصفحة، أو الصفحة شكلها بسيط؟** انسخ الكود كله، والصقه في [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/)، ودوس «اعمل الصفحة».
+
+أماكن الزراير وحدود الاستخدام المجاني بتختلف حسب البرنامج وحسابك.
 
 ## للطالب
 
@@ -44,8 +43,8 @@
 
 1. ابعت الدرس واكتب «اعمللي صفحة للدرس ده لطلابي».
 2. راجع الأسئلة والإجابات بنفسك.
-3. في Claude: دوس Share، واختار أي حد معاه اللينك، وانسخ اللينك وابعته لطلابك. في الحساب المجاني ممكن تلاقي الزرار اسمه Publish.
-4. لو طلعلك ملف HTML بدل لينك، ابعت الملف نفسه.
+3. الصق الكود في [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/)، ودوس «انسخ اللينك للطلبة» وابعته لطلابك. لو اللينك اتقطع، دوس «نزّل الصفحة ملف» وابعت الملف.
+4. في Claude: ممكن تدوس Share، وتختار أي حد معاه اللينك، وتنسخ اللينك.
 
 </div>
 
@@ -55,16 +54,18 @@
 
 A skill for teachers and students that turns any lesson, PDF, photo of notes or topic into one interactive study page: summary, spaced-repetition flashcards, self-correcting quiz, and a dated study plan. Labels are built in for Arabic, English and French, with right-to-left support.
 
-**One file for every app: [SKILL.md](SKILL.md).** Upload it in the Skills section of Claude, Gemini or ChatGPT (where your account has one), or attach it to a chat and write "Follow the instructions in SKILL.md and help me study this lesson".
+Made to work on free plans. The chat app writes only the content; the design, buttons and marking load from this repository.
 
-For coding agents that read skills from a folder, copy the `study-buddy` folder to your skills folder, for example `~/.claude/skills/` for Claude Code.
+- **Gemini, ChatGPT, Antigravity and other apps: [SKILL.md](SKILL.md).** Upload it in the Skills section, attach it to a chat, or put it in `.agents/skills/study-buddy/`.
+- **Claude: [`study-buddy.skill`](study-buddy.skill)**, uploaded in Customize > Skills with code execution on. For Claude Code, copy the `study-buddy` folder to `~/.claude/skills/`.
+- **If you get code instead of a page**, paste it at [amanyelbadryy.github.io/study-buddy](https://amanyelbadryy.github.io/study-buddy/). It also makes a link or a file to share.
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The whole skill in one file, for any app |
-| `study-buddy.skill` | The same skill packaged for Claude |
-| `study-buddy/` | The source: instructions, page builder, template, labels |
-| `tools/make_single_file.py` | Rebuilds `SKILL.md` and `study-buddy.skill` after a change in `study-buddy/` |
+| `SKILL.md` | The light version, for any app |
+| `study-buddy.skill`, `study-buddy/` | The full version for Claude and its source |
+| `page.js`, `index.html` | What builds the page, and the page for pasting code |
+| `web/`, `tools/make_single_file.py` | Sources of the files above, and the script that rebuilds them |
 | `examples/` | A sample lesson |
 
 Build the sample page yourself (Python 3, no packages needed):
