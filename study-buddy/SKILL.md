@@ -50,7 +50,7 @@ Fix every ERROR, and read each WARNING as a question about quality. Then reread 
 
 ## 4. Deliver
 
-If a tool can publish a page (artifacts), publish `study.html` with it, since a link opens on a phone. Otherwise send the file. Then, in chat, in a few lines: what the page covers, anything you were unsure about or left out, and where to start today. Mention that progress is saved in that browser on that device only.
+If a tool can publish a page (artifacts, canvas), publish `study.html` with it, since a link opens on a phone. Otherwise send the file. A teacher making the page for a class needs a link that students can open: say how to share it (in Claude: Share, anyone with the link, copy the link), or tell them to send the file itself. Then, in chat, in a few lines: what the page covers, anything you were unsure about or left out, and where to start today. Mention that progress is saved in that browser on that device only.
 
 ## 5. Keep going
 
