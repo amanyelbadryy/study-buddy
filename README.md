@@ -17,8 +17,8 @@
 
 | البرنامج | تعمل إيه |
 |---|---|
-| **Gemini** | من الموقع: صفحة Skills ثم Create ثم Upload، وارفع الملف. بعدها افتح محادثة جديدة، واختار Canvas من الأدوات، وابعت الدرس |
-| **ChatGPT** | ارفق الملف في المحادثة مع الدرس، واطلب الصفحة في Canvas. لو قسم Skills ظاهر في حسابك، ارفعه منه |
+| **Gemini** | محادثة جديدة، اختار Canvas من الأدوات، ارفق الملف، وابعت الدرس. ما ترفعوش في قسم Skills، لأنه [لسه مش بيشتغل مع Canvas](https://support.google.com/gemini/answer/18560919?hl=en) |
+| **ChatGPT** | محادثة جديدة، اختار Canvas من الأدوات، ارفق الملف، وابعت الدرس |
 | **Antigravity** | حط الملف جوه مشروعك في `.agents/skills/study-buddy/SKILL.md`، وهو هيحفظ الصفحة ويفتحها |
 | **Claude** | نزّل [`study-buddy.skill`](study-buddy.skill) بداله، وارفعه من Customize ثم Skills. شغّل Code execution من الإعدادات الأول |
 | **أي شات تاني** | ارفق الملف، أو انسخ التعليمات من [صفحة التحويل](https://amanyelbadryy.github.io/study-buddy/) والصقها |
@@ -56,7 +56,7 @@ A skill for teachers and students that turns any lesson, PDF, photo of notes or 
 
 Made to work on free plans. `SKILL.md` holds the whole page, so the result works in a canvas preview with no internet access.
 
-- **Gemini, ChatGPT, Antigravity and other apps: [SKILL.md](SKILL.md).** Upload it in the Skills section, attach it to a chat, or put it in `.agents/skills/study-buddy/`.
+- **Gemini, ChatGPT, Antigravity and other apps: [SKILL.md](SKILL.md).** In Gemini and ChatGPT, start a chat with Canvas selected and attach it with the lesson (Gemini skills do not work with Canvas yet). In Antigravity, put it in `.agents/skills/study-buddy/`.
 - **Claude: [`study-buddy.skill`](study-buddy.skill)**, uploaded in Customize > Skills with code execution on. For Claude Code, copy the `study-buddy` folder to `~/.claude/skills/`.
 - **If you get code instead of a page**, paste it at [amanyelbadryy.github.io/study-buddy](https://amanyelbadryy.github.io/study-buddy/). It also makes a link or a file to share.
 
